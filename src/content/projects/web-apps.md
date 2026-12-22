@@ -1,15 +1,15 @@
-﻿---
+---
 title: Веб-приложения и сервисы на заказ
 year: 2026
 role: UX/UI-дизайн и разработка
 category: Веб-приложения и сервисы на заказ
 tools: [Веб, Figma, UX/UI-дизайн]
 summary: "Три приложения ресторанного и корпоративного контура ресторана «Дом с мезонином»: ДМ мессенджер, ДМ Предзаказ и ДМ Брони — один интерфейс, одна логика, полная эргономика."
-cover: landing-apps/images/apps/iphone-home-apps.jpeg
+cover: landing-apps/cover.jpeg
 gallery:
-  - landing-apps/images/dm-message/chat-bookings.blurred.jpeg
-  - landing-apps/images/preorder/form.blurred.jpeg
-  - landing-apps/images/reservations/calendar.blurred.jpeg
+  - landing-apps/chat-bookings.blurred.jpeg
+  - landing-apps/form.blurred.jpeg
+  - landing-apps/calendar.blurred.jpeg
 link: /landing-apps/
 linkLabel: Смотреть презентацию
 client: Дом с мезонином
