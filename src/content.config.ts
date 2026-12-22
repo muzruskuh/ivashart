@@ -1,4 +1,4 @@
-import { defineCollection, z } from 'astro:content';
+﻿import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 export const projects = defineCollection({
@@ -12,7 +12,7 @@ export const projects = defineCollection({
 		summary: z.string(),
 		cover: z.string(),
 		gallery: z.array(z.string()).default([]),
-		link: z.string().url().optional(),
+		link: z.string().optional(),
 		linkLabel: z.string().optional(),
 		client: z.string().optional(),
 		draft: z.boolean().default(false),
@@ -21,3 +21,4 @@ export const projects = defineCollection({
 });
 
 export const collections = { projects };
+
