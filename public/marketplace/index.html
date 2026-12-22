@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Изображения для карточек товаров на маркетплейсы — ivashart.ru</title>
+<style>
+  :root {
+    --bg: #07080d;
+    --panel: #0e1118;
+    --stroke: rgba(255,255,255,.08);
+    --text: #e9ebf2;
+    --muted: #8a90a5;
+    --accent: #7cf8d4;
+    --accent2: #6ea8ff;
+    --grad: linear-gradient(135deg, #7cf8d4, #6ea8ff 60%, #b78aff);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { overflow-x: hidden; }
+  .noise { position: fixed; inset: 0; pointer-events: none; opacity: .04; background-image: radial-gradient(rgba(255,255,255,.9) 1px, transparent 1px); background-size: 3px 3px; z-index: 1; }
+  .glow { position: fixed; width: 60vw; height: 60vw; border-radius: 50%; filter: blur(120px); opacity: .18; pointer-events: none; z-index: 0; }
+  .glow.g1 { background: #7cf8d4; top: -20vw; left: -20vw; animation: drift 18s ease-in-out infinite alternate; }
+  .glow.g2 { background: #6ea8ff; bottom: -25vw; right: -20vw; animation: drift 22s ease-in-out infinite alternate-reverse; }
+  @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(6vw, 4vw) scale(1.15); } }
+
+  header.hero { position: relative; z-index: 2; text-align: center; padding: 80px 24px 40px; }
+  .eyebrow { display: inline-block; padding: 6px 18px; border: 1px solid var(--stroke); border-radius: 999px; color: var(--accent); font-size: 12px; letter-spacing: .25em; text-transform: uppercase; }
+  h1 { font-size: clamp(34px, 5.2vw, 64px); margin: 22px auto 14px; line-height: 1.05; max-width: 980px; font-weight: 800; letter-spacing: -0.02em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .subtitle { color: var(--muted); font-size: 17px; max-width: 640px; margin: 0 auto; line-height: 1.6; }
+
+  main { position: relative; z-index: 2; }
+
+  .section { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding: 70px 6vw; max-width: 1280px; margin: 0 auto; }
+  .section:nth-child(even) .media { order: 2; }
+  .section:nth-child(even) .copy { order: 1; }
+  .copy h2 { font-size: clamp(26px, 3vw, 38px); margin: 0 0 14px; line-height: 1.15; letter-spacing: -0.01em; }
+  .copy p { color: var(--muted); font-size: 16px; line-height: 1.7; margin: 0 0 20px; }
+  .checklist { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 12px; }
+  .checklist li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: #cfd3e0; }
+  .checklist .tick { flex: 0 0 22px; width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, rgba(124,248,212,.25), rgba(110,168,255,.25)); border: 1px solid rgba(124,248,212,.45); color: var(--accent); display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+  .cta { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 12px; background: var(--grad); color: #04120c; font-weight: 700; text-decoration: none; border: none; cursor: pointer; font-size: 15px; transition: transform .2s ease, box-shadow .2s ease; }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(124,248,212,.35); }
+
+  .media { position: relative; min-height: 520px; }
+  .fan { position: relative; width: 100%; height: 520px; perspective: 1400px; }
+  .fan .card { position: absolute; left: 50%; top: 50%; width: 220px; aspect-ratio: 3/4.4; border-radius: 18px; overflow: hidden; cursor: pointer; transform-origin: 50% 120%; transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, filter .35s ease; box-shadow: 0 20px 60px rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.12); background: var(--panel); }
+  .fan .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .fan .card .badge { position: absolute; left: 10px; top: 10px; padding: 3px 9px; border-radius: 999px; background: rgba(0,0,0,.55); backdrop-filter: blur(6px); color: #fff; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; border: 1px solid rgba(255,255,255,.18); }
+  .fan .card .num { position: absolute; right: 10px; bottom: 10px; width: 30px; height: 30px; border-radius: 50%; background: rgba(124,248,212,.9); color: #04120c; font-weight: 800; display: grid; place-items: center; font-size: 13px; }
+  .fan .card:nth-child(1) { transform: translate(-50%,-50%) rotate(-14deg) translateX(-105px) translateY(18px); z-index: 1; filter: brightness(.78) saturate(.85); }
+  .fan .card:nth-child(2) { transform: translate(-50%,-50%) rotate(2deg) translateY(-6px); z-index: 3; }
+  .fan .card:nth-child(3) { transform: translate(-50%,-50%) rotate(14deg) translateX(105px) translateY(18px); z-index: 1; filter: brightness(.78) saturate(.85); }
+  .fan .card:hover, .fan .card:focus-visible { filter: brightness(1.05) saturate(1.1) !important; transform: translate(-50%,-50%) rotate(0deg) translateY(-14px) scale(1.06) !important; z-index: 5 !important; box-shadow: 0 30px 90px rgba(124,248,212,.35), 0 20px 50px rgba(0,0,0,.6); outline: none; }
+
+  .divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent); margin: 20px 6vw 0; }
+
+  footer { position: relative; z-index: 2; text-align: center; padding: 60px 24px 80px; color: var(--muted); font-size: 13px; }
+  footer .brand { font-weight: 700; color: var(--text); letter-spacing: .12em; }
+
+  dialog#lightbox { padding: 0; border: none; background: transparent; width: min(720px, 92vw); max-height: 92vh; border-radius: 22px; overflow: hidden; box-shadow: 0 40px 120px rgba(0,0,0,.7); }
+  dialog#lightbox[open] { animation: pop .28s cubic-bezier(.2,.8,.2,1); }
+  @keyframes pop { from { opacity: 0; transform: translateY(24px) scale(.96); } to { opacity: 1; transform: none; } }
+  dialog#lightbox::backdrop { background: rgba(3,4,8,.85); backdrop-filter: blur(8px); }
+  .lb-inner { position: relative; background: #0e1118; border-radius: 22px; overflow: hidden; }
+  .lb-inner img { width: 100%; display: block; max-height: 70vh; object-fit: contain; background: #000; }
+  .lb-cap { padding: 18px 22px 22px; }
+  .lb-cap h3 { margin: 0 0 6px; font-size: 20px; }
+  .lb-cap p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+  .lb-close { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: rgba(0,0,0,.55); color: #fff; font-size: 18px; cursor: pointer; }
+  @media (max-width: 900px) {
+    html, body { overflow-x: clip; }
+    .glow { display: none; }
+    .section { grid-template-columns: 1fr; padding: 48px 6vw; gap: 28px; }
+    .section:nth-child(even) .media { order: 1; } .section:nth-child(even) .copy { order: 2; }
+    .section .copy { order: 2; } .section:nth-child(odd) .copy { order: 2; }
+    .media, .fan { height: 430px; min-height: 430px; }
+    .fan .card { width: 150px; }
+    .fan .card:nth-child(1) { transform: translate(-50%,-50%) rotate(-16deg) translateX(-72px) translateY(20px); }
+    .fan .card:nth-child(3) { transform: translate(-50%,-50%) rotate(16deg) translateX(72px) translateY(20px); }
+    .fan .card { width: 34vw; max-width: 150px; }
+    .fan .card:nth-child(1) { transform: translate(-50%,-50%) rotate(-16deg) translateX(-58px) translateY(20px); }
+    .fan .card:nth-child(3) { transform: translate(-50%,-50%) rotate(16deg) translateX(58px) translateY(20px); }
+    dialog#lightbox { width: 92vw; }
+  }
+.topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 32px;background:rgba(7,8,13,.92);backdrop-filter:blur(14px);color:#e9ebf2;border-bottom:1px solid rgba(255,255,255,.08);flex-wrap:wrap}
+.topbar .logo-link{display:inline-flex;align-items:center;flex:none}
+.topbar .logo-link .logo-img{display:block;height:56px;width:auto}
+.topbar .main-nav{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;min-width:0;overflow-x:auto;scrollbar-width:none}
+.topbar .main-nav::-webkit-scrollbar{display:none}
+.topbar .main-nav a{padding:6px 14px;border-radius:999px;font-size:14px;font-weight:500;color:#8a90a5;text-decoration:none;transition:.2s;white-space:nowrap}
+.topbar .main-nav a:hover{background:rgba(255,255,255,.08);color:#e9ebf2}
+.project-nav{display:flex;flex-wrap:wrap;gap:.25rem;padding:.75rem 32px .9rem;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(7,8,13,.8);-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.project-nav a{padding:.35rem .85rem;border-radius:999px;color:#8a90a5;font-size:.88rem;font-weight:500;text-decoration:none;transition:background .2s,color .2s;white-space:nowrap}
+.project-nav a:hover{color:#e9ebf2;background:rgba(255,255,255,.08)}
+@media (max-width:760px){.topbar .logo-img{height:48px}.topbar .main-nav{gap:.4rem}.topbar .main-nav a{padding:6px 10px;font-size:12px}.project-nav{overflow-x:auto;flex-wrap:nowrap;padding:.6rem 20px .75rem;white-space:nowrap;scrollbar-width:none}.project-nav::-webkit-scrollbar{display:none}.project-nav a{flex:none;padding:.3rem .75rem;font-size:.82rem}}
+section[id]{scroll-margin-top:130px}</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="/" class="logo-link" aria-label="ivashart — на главную"><img src="/images/logo.png" alt="ivashart" class="logo-img" /></a>
+  <nav class="main-nav">
+    <a href="/">Портфолио</a>
+    <a href="/#contacts">Контакты</a>
+  </nav>
+</div>
+<nav class="project-nav" aria-label="Секции лендинга">
+  <a href="#s1">Продажные карточки</a>
+  <a href="#s2">Преимущества</a>
+  <a href="#s3">Стиль</a>
+  <a href="#s4">Примеры</a>
+</nav>
+<div class="glow g1"></div><div class="glow g2"></div><div class="noise"></div>
+
+<header class="hero">
+  <span class="eyebrow"> ivashart.ru · портфолио</span>
+  <h1>Изображения для карточек товаров на маркетплейсы</h1>
+  <p class="subtitle">Инфографика, которая продаёт: 3D-пре­зентация товара, ключевые преимущества и понятная ценность — всё в одном вертикальном формате.</p>
+</header>
+
+<main>
+
+  <section class="section" id="s1">
+    <div class="media"><div class="fan">
+      <button class="card" data-title="AURORA — смарт-часы" data-desc="Тёмно-зелёный премиум-градиент, AMOLED-характеристики и 14 дней автономности за цена-рарей." aria-label="Открыть карточку AURORA"><img src="/marketplace/card-1.jpg" alt="Карточка AURORA"><span class="badge">Smart</span><span class="num">01</span></button>
+      <button class="card" data-title="PULSE — беспроводные наушники" data-desc="Коралл и белый, -40 дБ шумоподавления, 42 часа работы и Bluetooth 5.4." aria-label="Открыть карточку PULSE"><img src="/marketplace/card-2.jpg" alt="Карточка PULSE"><span class="badge">Audio</span><span class="num">02</span></button>
+      <button class="card" data-title="CODE — механическая клавиатура" data-desc="Тёмный кибер-стиль, RGB, IP54 и механические переключатели." aria-label="Открыть карточку CODE"><img src="/marketplace/card-3.jpg" alt="Карточка CODE"><span class="badge">Tech</span><span class="num">03</span></button>
+    </div></div>
+    <div class="copy">
+      <h2>Продажные карточки, а не просто фото</h2>
+      <p>Карточка товара на маркетплейсе — это первый экран покупателя. Здесь важно не только красиво показать товар, но и объяснить, почему он полезен.</p>
+      <ul class="checklist">
+        <li><span class="tick">✓</span><span>Крупное, читаемое изображение товара — первое, что видит зритель</span></li>
+        <li><span class="tick">✓</span><span>3–4 ключевых преимущества, вынесенных в плашку с иконкой</span></li>
+        <li><span class="tick">✓</span><span>Чёткая эстетика без лишних декоров и отвлекающих элементов</span></li>
+      </ul>
+      <a class="cta" href="#s1">Посмотреть примеры</a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="s2">
+    <div class="media"><div class="fan">
+      <button class="card" data-title="TERRA — керамический набор заварки" data-desc="Тёплая терракота и крем, натуральная керамика и точная температура заваривания." aria-label="Открыть карточку TERRA"><img src="/marketplace/card-4.jpg" alt="Карточка TERRA"><span class="badge">Home</span><span class="num">04</span></button>
+      <button class="card" data-title="GLOW — сыворотка для лица" data-desc="Нежная лавандовая эстетика, 98% натуральных компонентов, результат за 7 дней." aria-label="Открыть карточку GLOW"><img src="/marketplace/card-5.jpg" alt="Карточка GLOW"><span class="badge">Beauty</span><span class="num">05</span></button>
+      <button class="card" data-title="FLOW — термос-бутылка" data-desc="Минимализм и сталь Tritan, 750 мл и до 24 часов охлаждения." aria-label="Открыть карточку FLOW"><img src="/marketplace/card-6.jpg" alt="Карточка FLOW"><span class="badge">Outdoor</span><span class="num">06</span></button>
+    </div></div>
+    <div class="copy">
+      <h2>Стиль под нишу, не под тренд дня</h2>
+      <p>Покупатель читает карточку за 3 секунды. Упаковка, которая соответствует категории, поднимает доверие и конверсию выше.</p>
+      <ul class="checklist">
+        <li><span class="tick">✓</span><span>Цветовое решение под нишу — премиум, эко, техника, красота, дом</span></li>
+        <li><span class="tick">✓</span><span>Визуальный акцент на фактуре и качестве материала</span></li>
+        <li><span class="tick">✓</span><span>Смысловое расположение: изображение → преимущества → цена</span></li>
+      </ul>
+      <a class="cta" href="#s2">Посмотреть примеры</a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="s3">
+    <div class="media"><div class="fan">
+      <button class="card" data-title="ECO — сумка многоразовая" data-desc="Мята и тёмно-зелёный, 100% хлопок и сертификат эко-качества." aria-label="Открыть карточку ECO"><img src="/marketplace/card-7.jpg" alt="Карточка ECO"><span class="badge">Eco</span><span class="num">07</span></button>
+      <button class="card" data-title="HYDRO — умная бутылка" data-desc="Тёмный с неоновым, датчик температуры, дисплей и шейкер." aria-label="Открыть карточку HYDRO"><img src="/marketplace/card-8.jpg" alt="Карточка HYDRO"><span class="badge">Tech</span><span class="num">08</span></button>
+      <button class="card" data-title="AURORA — смарт-часы" data-desc="Повторный просмотр премиальной серии — тёмный зелёный и золото." aria-label="Открыть карточку AURORA 2"><img src="/marketplace/card-1.jpg" alt="Карточка AURORA 2"><span class="badge">Smart</span><span class="num">01</span></button>
+    </div></div>
+    <div class="copy">
+      <h2>Инфографика, которая говорит сама</h2>
+      <p>Каждая карточка держит в голове покупателя 3 главных выгоды и не больше. Иконки и мелкий текст — только для усиления, не для дублирования.</p>
+      <ul class="checklist">
+        <li><span class="tick">✓</span><span>Иконка + преимущество — максимум 3 фразы на карточку</span></li>
+        <li><span class="tick">✓</span><span>Читаемая типографика: название бренда крупно, характеристики мелко</span></li>
+        <li><span class="tick">✓</span><span>Контраст между фоном и текстом — читается на мобильном</span></li>
+      </ul>
+      <a class="cta" href="#s3">Посмотреть примеры</a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="s4">
+    <div class="media"><div class="fan">
+      <button class="card" data-title="PULSE — беспроводные наушники" data-desc="Второй пример аудио-категории: коралловый стиль для динамичных брендов." aria-label="Открыть карточку PULSE 2"><img src="/marketplace/card-2.jpg" alt="Карточка PULSE 2"><span class="badge">Audio</span><span class="num">02</span></button>
+      <button class="card" data-title="GLOW — сыворотка для лица" data-desc="Второй пример beauty-категории: лаванда и мягкий свет." aria-label="Открыть карточку GLOW 2"><img src="/marketplace/card-5.jpg" alt="Карточка GLOW 2"><span class="badge">Beauty</span><span class="num">05</span></button>
+      <button class="card" data-title="TERRA — керамический набор заварки" data-desc="Повторный просмотр домо-категории: терракота и уют." aria-label="Открыть карточку TERRA 2"><img src="/marketplace/card-4.jpg" alt="Карточка TERRA 2"><span class="badge">Home</span><span class="num">04</span></button>
+    </div></div>
+    <div class="copy">
+      <h2>Универсальный формат для любого маркетплейса</h2>
+      <p>Сверху — название бренда и ценность, в центре — товар, снизу — ключевые выгоды. Формат одинаково хорошо читается и на Wildberries, и на Ozon, и на Яндекс.Маркете.</p>
+      <ul class="checklist">
+        <li><span class="tick">✓</span><span>Вертикальный формат 3:4.4 под мобильный экран покупателя</span></li>
+        <li><span class="tick">✓</span><span>Живые цвета, без тяжёлых фотореференсов</span></li>
+        <li><span class="tick">✓</span><span>Одно изображение, одна основная выгодa</span></li>
+      </ul>
+      <a class="cta" href="#s4">Посмотреть примеры</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="brand">IVASHART.RU</div>
+  <div>Визуальные карточки · маркетплейсы · инфографика</div>
+</footer>
+
+<dialog id="lightbox" aria-label="Просмотр карточки">
+  <div class="lb-inner">
+    <button class="lb-close" id="lbClose" aria-label="Закрыть">✕</button>
+    <img id="lbImg" alt="">
+    <div class="lb-cap"><h3 id="lbTitle"></h3><p id="lbDesc"></p></div>
+  </div>
+</dialog>
+
+<script>
+  const dlg = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbTitle = document.getElementById('lbTitle');
+  const lbDesc = document.getElementById('lbDesc');
+  const lbClose = document.getElementById('lbClose');
+
+  document.querySelectorAll('.fan .card').forEach(btn => {
+    btn.addEventListener('click', () => {
+      lbImg.src = btn.querySelector('img').src;
+      lbImg.alt = btn.dataset.title;
+      lbTitle.textContent = btn.dataset.title;
+      lbDesc.textContent = btn.dataset.desc;
+      dlg.showModal();
+    });
+  });
+  lbClose.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && dlg.open) dlg.close(); });
+</script>
+</body>
+</html>

@@ -13,7 +13,7 @@ gallery:
 link: /landing-apps/
 linkLabel: Смотреть презентацию
 client: Дом с мезонином
-order: 5
+order: 100
 ---
 
 **Что умеет**
