@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Веб-приложения и сервисы на заказ — ivashart</title>
+<style>
+  :root {
+    --bg: #0f0f10;
+    --bg-card: #151518;
+    --bg-muted: #1f1f23;
+    --fg: #f4f4f5;
+    --muted: #a1a1aa;
+    --border: #2a2a2e;
+    --accent: #c8f04a;
+    --accent-dim: rgba(200,240,74,0.12);
+    --max-w: 1240px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: #0d0e0f; color: var(--fg);
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+  body {
+    background: linear-gradient(180deg, #0d100f 0%, #0d0e0f 48%, #0e0d11 100%);
+    background-attachment: fixed;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(900px 540px at 50% -8%, rgba(200,240,74,0.10), transparent 66%),
+      radial-gradient(760px 620px at 90% 10%, rgba(70,150,125,0.11), transparent 66%),
+      radial-gradient(700px 600px at 6% 48%, rgba(105,88,180,0.09), transparent 66%),
+      radial-gradient(820px 520px at 78% 96%, rgba(52,120,108,0.09), transparent 70%);
+  }
+  body::after {
+    content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(ellipse 95% 72% at 50% 0%, #000 0%, transparent 78%);
+    mask-image: radial-gradient(ellipse 95% 72% at 50% 0%, #000 0%, transparent 78%);
+  }
+  main, footer.site { position: relative; z-index: 1; }
+  a { color: var(--accent); text-decoration: none; }
+  .container { max-width: var(--max-w); margin: 0 auto; padding: 0 1.5rem; }
+
+  header.site {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(15,15,16,0.85); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  header.site .container {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 0.9rem; padding-bottom: 0.9rem;
+  }
+  .to-portfolio { color: var(--muted); font-size: 0.85rem; padding: 4px 12px; border: 1px solid var(--border); border-radius: 999px; transition:.2s; }
+  .to-portfolio:hover { color: var(--fg); border-color: var(--accent); }
+  .logo { font-weight: 700; font-size: 1.1rem; letter-spacing: -0.02em; color: var(--fg); }
+  .logo span { color: var(--accent); }
+  nav.top { display: flex; gap: 1.5rem; }
+  nav.top a { color: var(--muted); font-size: 0.9rem; transition: color .2s; }
+  nav.top a:hover { color: var(--fg); }
+
+  .hero { padding: 3.5rem 0 2rem; text-align: center; }
+  .eyebrow {
+    text-transform: uppercase; letter-spacing: 0.22em; font-size: 0.72rem;
+    color: var(--accent); font-weight: 600; margin: 0 0 1rem;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.1; letter-spacing: -0.03em;
+    margin: 0 auto 1rem; max-width: 16ch;
+  }
+  h1 .accent { color: var(--accent); }
+  .hero-sub {
+    color: #d4d4d8; max-width: 60ch; margin: 0 auto; font-size: 1.12rem; line-height: 1.65;
+  }
+  .hero-meta {
+    display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;
+    margin-top: 1.5rem; color: var(--muted); font-size: 0.92rem;
+  }
+  .hero-meta span strong { color: var(--fg); font-weight: 600; }
+
+  .app-block { padding: 3rem 0 1rem; border-top: 1px solid var(--border); }
+  .app-block:first-of-type { border-top: 0; padding-top: 2rem; }
+
+  .app-head { display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: end; margin-bottom: 1.5rem; }
+  .app-tag {
+    display: inline-block; padding: 0.25rem 0.7rem; border-radius: 999px;
+    background: var(--accent-dim); color: var(--accent);
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .app-title { font-size: clamp(1.5rem, 2.6vw, 2rem); letter-spacing: -0.02em; line-height: 1.2; margin: 0.75rem 0 0.5rem; }
+  .app-lead { color: var(--muted); max-width: 62ch; margin: 0; font-size: 0.98rem; }
+  .app-num { font-size: 3rem; font-weight: 700; color: var(--bg-muted); line-height: 1; letter-spacing: -0.04em; }
+
+  .screens {
+    display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 1.5rem 0 1.5rem;
+  }
+  @media (min-width: 900px) {
+    .screens.multi { grid-template-columns: 1fr 1fr; }
+    .screens.multi.three { grid-template-columns: 1fr 1fr 1fr; }
+  }
+  .screen {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+    overflow: hidden; transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .screen:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,0.35); }
+  .screen img { width: 100%; display: block; border-bottom: 1px solid var(--border); }
+  .screen-caption {
+    padding: 0.85rem 1rem; font-size: 0.92rem; color: #d4d4d8; line-height: 1.55;
+    display: flex; gap: 0.5rem; align-items: flex-start;
+  }
+  .screen-caption strong { color: var(--fg); font-weight: 600; display: block; margin-bottom: 0.15rem; }
+
+  .app-cols { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.5rem; align-items: start; }
+  @media (max-width: 900px) { .app-cols { grid-template-columns: 1fr; } }
+  .app-cols .screens { grid-template-columns: 1fr; margin: 0; }
+  @media (min-width: 900px) { .app-cols .screens.multi { grid-template-columns: 1fr; } }
+
+  .feat {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 1.25rem; margin-bottom: 1rem;
+  }
+  .feat h3 { margin: 0 0 0.75rem; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+  .feat ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+  .feat li { position: relative; padding-left: 1.4rem; color: #d4d4d8; font-size: 0.98rem; line-height: 1.6; }
+  .feat li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); }
+
+  .mobile-screen-wrap { margin: 1.25rem auto 0; max-width: 420px; border: 1px solid var(--border); border-radius: 26px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.45); } .mobile-screen-wrap img { width: 100%; display: block; } .mobile-note { display: flex; gap: 0.5rem; align-items: flex-start; margin-top: 0.5rem; } .privacy-note { margin: 1rem 0 0; } .note {
+    display: flex; gap: 0.75rem; align-items: flex-start; padding: 1rem 1.15rem;
+    background: rgba(200,240,74,0.05); border: 1px dashed var(--accent); border-radius: 12px;
+    color: var(--muted); font-size: 0.92rem; line-height: 1.55; margin: 1.25rem 0;
+  }
+  .note strong { color: var(--accent); }
+
+  .homescreen-inner { display: grid; grid-template-columns: 400px 1fr; gap: 2.5rem; align-items: center; }
+  .homescreen-phone { max-width: 400px; margin: 0 auto; border-radius: 34px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 28px 70px rgba(0,0,0,0.55); }
+  .homescreen-phone img { width: 100%; display: block; }
+  .homescreen-caption { margin-top: 0.9rem; text-align: center; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+  @media (max-width: 900px) { .homescreen-inner { grid-template-columns: 1fr; } .homescreen-phone { max-width: 340px; } }
+
+  footer.site {
+    border-top: 1px solid var(--border); padding: 2rem 0 3rem;
+    color: var(--muted); font-size: 0.95rem;\n    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+  }
+  footer.site a { color: var(--muted); }
+  footer.site a:hover { color: var(--fg); text-decoration: none; }
+
+  .anchor { scroll-margin-top: 90px; }
+  @media (max-width: 640px) {
+    .container { padding: 0 1rem; }
+    nav.top { gap: 0.75rem; flex-wrap: wrap; justify-content: flex-end; }
+    nav.top a { font-size: 0.78rem; }
+    .hero-meta { gap: 0.75rem; }
+    .app-cols { grid-template-columns: 1fr; }
+    .app-num { font-size: 2rem; }
+    .mobile-screen-wrap { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="container" style="display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;">
+    <div style="display:flex; align-items:center; gap:1rem;"><div class="logo">ivashart<span>.</span></div>
+    <a class="to-portfolio" href="/" title="На главную">← Портфолио</a>
+    </div>
+    <nav class="top">
+      <a href="#dm-message">ДМ мессенджер</a>
+      <a href="#preorder">Предзаказы</a>
+      <a href="#reservations">Календарь броней</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <p class="eyebrow">Веб-приложения и сервисы на заказ</p>
+    <h1>Три приложения —<br><span class="accent">три рабочие системы</span></h1>
+    <p class="hero-sub">Каждая система спроектирована под реальную задачу ресторана «Дом с мезонином» и его корпоративного контура. Показываем экраны как вариант исполнения, а не как набор скриншотов.</p>
+    <div class="hero-meta">
+      <span><strong>3</strong> приложения</span>
+      <span><strong>10</strong> скриншотов</span>
+      <span><strong>2026</strong> год</span>
+      <span><strong>UX/UI</strong> + логика</span>
+    </div>
+  </section>
+  <div class="note privacy-note"><strong>Конфиденциальность.</strong> Все имена, телефоны, комментарии, сообщения и имена сотрудников на скриншотах заблюрены. Показаны интерфейсы и логика, а не персональные данные. Скриншоты — рабочие экраны приложений на десктопе и мобильном устройстве.</div>
+
+  <!-- Все приложения на главном экране -->
+  <section class="app-block anchor" id="homescreen">
+    <div class="homescreen-inner">
+      <div>
+        <div class="homescreen-phone">
+          <img src="images/apps/iphone-home-apps.jpeg" alt="ДМ Мессенджер, ДМ Предзаказ и ДМ Брони на главном экране iPhone 18 Pro Max" />
+        </div>
+        <div class="homescreen-caption">Все три приложения — на главном экране смартфона</div>
+      </div>
+      <div>
+        <span class="app-tag">Мобильный контур</span>
+        <h2 class="app-title">Все приложения — под рукой</h2>
+        <p class="app-lead">ДМ Мессенджер, ДМ Предзаказ и ДМ Брони ставятся на главный экран iOS и Android как обычные приложения. Ничего не нужно искать в браузере и закладках: открыл телефон — и весь рабочий контур перед глазами.</p>
+        <div class="feat" style="margin-top:1.25rem;">
+          <h3>Почему это удобно</h3>
+          <ul>
+            <li>Три иконки в один ряд — запуск любого приложения в одно касание</li>
+            <li>Работают с главного экрана в полноэкранном режиме, без адресной строки и вкладок</li>
+            <li>Один визуальный язык и одна логика: мессенджер, предзаказы и брони узнаются сразу</li>
+            <li>Всё под рукой у смены — не нужно искать ссылки и вспоминать, где что лежит</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. ДМ мессенджер -->
+  <section class="app-block anchor" id="dm-message">
+    <div class="app-head">
+      <div>
+        <span class="app-tag">Корпоративные инструменты</span>
+        <h2 class="app-title">ДМ мессенджер</h2>
+        <p class="app-lead">Корпоративный веб-мессенджер с иерархической структурой пользователей, постановкой задач подчинённым и темами внутри групп. Общение, задачи и брони — в одном окне.</p>
+      </div>
+      <div class="app-num">01</div>
+    </div>
+
+    <div class="app-cols">
+      <div class="screens">
+        <div class="screen">
+          <img src="images/dm-message/chat-bookings.blurred.jpeg" alt="ДМ мессенджер — чат броней" />
+          <div class="screen-caption"><span><strong>Чат броней</strong><br>Карточки-уведомления от бота: дата, время, гости, статус отмены. Контекст брони — прямо в переписке, без перехода в календарь.</span></div>
+        </div>
+        <div class="screen">
+          <img src="images/dm-message/tasks.blurred.jpeg" alt="ДМ мессенджер — задачи менеджера" />
+          <div class="screen-caption"><span><strong>Мои задачи</strong><br>Задачи от менеджера с датами и статусами («в работе», «отменена», «не выполнено») + счётчики непрочитанных.</span></div>
+        </div>
+        <div class="screen">
+          <img src="images/dm-message/schedule.blurred.jpeg" alt="ДМ мессенджер — график смен" />
+          <div class="screen-caption"><span><strong>График смен</strong><br>Неделя смен по отделам: Кухня / Менеджеры / Старшие официанты / Зал. Сегодня — подсветка. Имена сотрудников заблюрены.</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="feat">
+          <h3>Что умеет</h3>
+          <ul>
+            <li>Иерархическая структура: руководитель видит подчинённых и распределяет задачи; подчинённые — свои очереди и выполнение</li>
+            <li>Темы внутри групп — «Общий», «Новая тема» — переписки разделены по смысловым линиям</li>
+            <li>Многоконтекстная навигация: «Чаты / Мои задачи / Выполнение» и быстрые фильтры «График / Брони / Предзаказ»</li>
+            <li>Бот броней: приходят полные карточки-уведомления с гостями, временем и меткой отмены</li>
+            <li>Быстрое переключение между бронями, заказами и календарём — без выхода из мессенджера</li>
+          </ul>
+        </div>
+
+        <div class="feat">
+          <h3>Эргономика</h3>
+          <ul>
+            <li>Двухпанельная структура: левый рейл с чат-процессом, правая панель — контекст (чат, задачи или календарь)</li>
+            <li>Счётчики непрочитанных и булавки закреплённых чатов — ключевое всегда на виду</li>
+            <li>Карточки броней сканируются в один взгляд — без скролла и поиска</li>
+            <li>Фиолетовая палитра с белыми карточками и лавандовым фоном — глаза не устают</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="note"><strong>Статус:</strong> рабочий прототип для корпоративного контура. Скриншоты — реальные экраны приложения, окно браузера 1440×900.</div>
+<div class="note mobile-note"><strong>Мобильная версия.</strong> Приложение работает и на экране телефона: на мобильной ширине интерфейс остаётся полностью оперативный — тот же чат с карточками и счётчиками. Push-уведомления срабатывают как в обычном мессенджере.</div>
+<div class="mobile-screen-wrap"><img src="images/dm-message/mobile.blurred.jpeg" alt="ДМ мессенджер — мобильная версия" /></div>
+  </section>
+
+  <!-- 2. Предзаказы -->
+  <section class="app-block anchor" id="preorder">
+    <div class="app-head">
+      <div>
+        <span class="app-tag">Ресторанные инструменты</span>
+        <h2 class="app-title">Предзаказы ресторана</h2>
+        <p class="app-lead">Веб-приложение для приёма предзаказов: форма заказа с расчётом чеков, типы размещения, печать, PDF и мессенджер — один экран от ввода данных до отправки.</p>
+      </div>
+      <div class="app-num">02</div>
+    </div>
+
+    <div class="app-cols">
+      <div class="screens">
+        <div class="screen">
+          <img src="images/preorder/form.blurred.jpeg" alt="Предзаказы — форма заказа" />
+          <div class="screen-caption"><span><strong>Форма заказа</strong><br>Блок размещения (Обычный стол / ВИП Зал 3 / ВИП Мезонин), данные гостя, сводка оплаты и кнопки действий — всё на одном экране.</span></div>
+        </div>
+        <div class="screen">
+          <img src="images/preorder/search.blurred.jpeg" alt="Предзаказы — поиск блюд" />
+          <div class="screen-caption"><span><strong>Поиск блюд</strong><br>Ввод «Цезарь» — список с фильтрацией и ценами 500/520 ₽. Под выпадающим списком — карточки каталога со снимками.</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="feat">
+          <h3>Что умеет</h3>
+          <ul>
+            <li>Унифицированный приём заказов: выбор типа размещения с тарифами и минимальной суммой</li>
+            <li>Полный расчёт в одной сводке: итого блюд → скидка → к оплате → предоплата → способ оплаты → остаток</li>
+            <li>Поиск и добавление блюд из каталога — итого автоматически пересчитывается</li>
+            <li>Печать, сохранение в PDF, копирование в буфер обмена и отправка в мессенджер — без переоткрытия формы</li>
+            <li>Архив сохранённых заказов, редактор меню (блюда, цены, группы) и редактор залов (тарифы и минимумы)</li>
+            <li>Ролевая авторизация: Администратор / Менеджер / Супервизор + смена паролей ролей</li>
+          </ul>
+        </div>
+
+        <div class="feat">
+          <h3>Эргономика</h3>
+          <ul>
+            <li>Один экран от ввода до печати — без переключения между вкладками</li>
+            <li>Поля по порядку сценария встречи: кто принимает → гости → стол → дата/время → подача блюд → алкоголь</li>
+            <li>Сводка оплаты — шестиблоковая панель, живой пересчёт без нажатия кнопок</li>
+            <li>ВИП-залы выделены золотисто-коричневыми бейджами — мгновенно бросается в глаза</li>
+            <li>Цветовая логика кнопок: фиолетовый (сохранить/печать), тёплый (удалить), зелёный (мессенджер), синий (копия), серый (очистить)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="note"><strong>Статус:</strong> рабочее приложение. Заказы сохраняются в браузере; планшетная версия доступна через ту же ссылку.</div>
+<div class="note mobile-note"><strong>Мобильная версия.</strong> Приложение работает и на экране телефона: форма предзаказа на полной ширине — размещение, гости, блюда, оплата, печать — без потери функционала.</div>
+<div class="mobile-screen-wrap"><img src="images/preorder/mobile.blurred.jpeg" alt="Предзаказы — мобильная версия" /></div>
+  </section>
+
+  <!-- 3. Брони -->
+  <section class="app-block anchor" id="reservations">
+    <div class="app-head">
+      <div>
+        <span class="app-tag">Ресторанные инструменты</span>
+        <h2 class="app-title">Календарь броней</h2>
+        <p class="app-lead">Сайт бронирования столов ресторана «Дом с мезонином»: месяц-сетка с числом свободных слотов под каждой датой, почасовая сетка и цветовые индикаторы.</p>
+      </div>
+      <div class="app-num">03</div>
+    </div>
+
+    <div class="app-cols">
+      <div class="screens">
+        <div class="screen">
+          <img src="images/reservations/calendar.blurred.jpeg" alt="Календарь броней — месяц" />
+          <div class="screen-caption"><span><strong>Месячный вид</strong><br>Цветовое кодирование: серые прошедшие дни, зелёные будущие, чёрная рамка активной даты. Счётчик «24 свободно · 1 занято» под сеткой.</span></div>
+        </div>
+        <div class="screen">
+          <img src="images/reservations/modal.blurred.jpeg" alt="Календарь броней — модалка создания брони" />
+          <div class="screen-caption"><span><strong>Модалка брони</strong><br>Редактирование существующей брони: время, гости, комментарий, чекбоксы «НЕ БРОНИРОВАТЬ» и «Предзаказ». Кнопки «Удалить» / «Отмена» / «Сохранить».</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="feat">
+          <h3>Что умеет</h3>
+          <ul>
+            <li>Месячный вид с числом свободных слотов под каждой датой — видно с одного взгляда</li>
+            <li>Почасовая сетка 09:00–21:00, шаг 15 минут, с активным/занятым/будущим статусом</li>
+            <li>Создание и редактирование броней — время, гости, телефон, комментарий, предзаказ, предоплата, чаты и торт</li>
+            <li>Ролевая авторизация: Менеджер / Администратор / Супервизор + админка привилегий (смена пароля только Супервизора)</li>
+            <li>Защита слотов от двойного бронирования</li>
+            <li>Интеграция с Supabase-бэкендом: ролевые вызовы get/create/update/delete броней</li>
+          </ul>
+        </div>
+
+        <div class="feat">
+          <h3>Эргономика</h3>
+          <ul>
+            <li>Один экран: месяц сверху, даты-индикаторы, после выбора даты — поток слотов</li>
+            <li>Числа свободных слотов видны сразу — планирование и загрузка визуальны, без нажатия</li>
+            <li>Контрастные бейджи занятых слотов с именем гостя — «выберите, откройте» в один взгляд</li>
+            <li>Терракотовый акцент на кремово-бежевом фоне — спокойный ресторанный тон, не «офисная» палитра</li>
+            <li>Счётчики загрузки внизу без графиков и диаграмм</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="note"><strong>Статус:</strong> рабочее приложение. Брони хранятся в Supabase; окно браузера 1440×900.</div>
+<div class="note mobile-note"><strong>Мобильная версия.</strong> Календарь броней и слоты открываются на экране телефона в полноэкранном режиме — тот же месяц-сетка и почасовая сетка.</div>
+<div class="mobile-screen-wrap"><img src="images/reservations/mobile.blurred.jpeg" alt="Календарь броней — мобильная версия" /></div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+    <span>© 2026 ivashart — дизайн и разработка</span>
+    <span>три приложения · один контур · полная эргономика</span>
+  </div>
+</footer>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
