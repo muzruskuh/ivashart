@@ -49,6 +49,10 @@ const year = new Date().getFullYear();
 </Base>
 
 <style>
+	.site-header .logo img { height: 48px; }
+	@media (max-width: 640px) {
+		.site-header .logo img { height: 40px; }
+	}
 	.page-title {
 		font-size: clamp(1.6rem, 3vw, 2.2rem);
 		margin: 2.5rem 0 1rem;
