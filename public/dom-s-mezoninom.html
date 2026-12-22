@@ -38,8 +38,13 @@ img{display:block;max-width:100%}
 .topbar .logo-link .logo-img{display:block;height:56px;width:auto}
 .topbar .main-nav{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;min-width:0;overflow-x:auto;scrollbar-width:none}
 .topbar .main-nav::-webkit-scrollbar{display:none}
-.topbar .main-nav a{padding:6px 14px;border-radius:999px;font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;transition:.2s;white-space:nowrap}
+.topbar .main-nav a{padding:6px 14px;border-radius:999px;font-size:14px;font-weight:500;color:rgba(251,246,238,.72);text-decoration:none;transition:.2s;white-space:nowrap}
 .topbar .main-nav a:hover{background:rgba(251,246,238,.08);color:var(--cream)}
+
+.project-nav{display:flex;flex-wrap:wrap;gap:.25rem;padding:.75rem 32px .9rem;border-bottom:1px solid var(--line-l);background:rgba(35,28,46,.8);-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.project-nav a{padding:.35rem .85rem;border-radius:999px;color:rgba(251,246,238,.72);font-size:.88rem;font-weight:500;text-decoration:none;transition:background .2s,color .2s;white-space:nowrap}
+.project-nav a:hover{color:#FBF6EE;background:rgba(251,246,238,.10)}
+@media (max-width:760px){.project-nav{overflow-x:auto;flex-wrap:nowrap;padding:.6rem 20px .75rem;white-space:nowrap;scrollbar-width:none}.project-nav::-webkit-scrollbar{display:none}.project-nav a{flex:none;padding:.3rem .75rem;font-size:.82rem}}
 
 
 
@@ -677,6 +682,17 @@ footer b{color:var(--cream);font-family:var(--u);font-weight:600;font-size:14px}
     <a href="/#contacts">Контакты</a>
   </nav>
 </div>
+
+<nav class="project-nav" aria-label="Разделы лендинга">
+  <a href="#brief">Вводные</a>
+  <a href="#palette">Палитра</a>
+  <a href="#type">Шрифты</a>
+  <a href="#concepts">Концепции</a>
+  <a href="#promo">Акции</a>
+  <a href="#info">Важное</a>
+  <a href="#sizes">Форматы</a>
+  <a href="#approval">Согласование</a>
+</nav>
 
 <header class="hero" id="top">
   <div class="hero-art" aria-hidden="true"></div>
