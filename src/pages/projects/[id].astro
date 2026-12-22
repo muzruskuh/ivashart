@@ -72,29 +72,8 @@ const { title, year, role, category, tools, cover, gallery, client, link, linkLa
 <style>
 	.site-header { display: flex; flex-direction: column; }
 	.header-top { display: flex; justify-content: space-between; align-items: center; }
-	.project-nav {
-		display: flex;
-		gap: 0.25rem;
-		flex-wrap: wrap;
-		padding: 0.75rem 0 0.9rem;
-		border-top: 1px solid var(--border);
-		margin-top: 0.9rem;
-	}
-	.project-nav a {
-		padding: 0.35rem 0.85rem;
-		border-radius: 999px;
-		color: var(--muted);
-		font-size: 0.88rem;
-		font-weight: 500;
-	}
-	.project-nav a:hover {
-		color: var(--fg);
-		background: var(--bg-muted);
-		text-decoration: none;
-	}
 	#cover, #about, #gallery { scroll-margin-top: 8rem; }
 
-	.project-nav { scroll-margin-top: 0; }
 	.project-page { padding-bottom: 3rem; }
 	.project-title {
 		font-size: clamp(1.8rem, 4vw, 2.6rem);
