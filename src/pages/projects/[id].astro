@@ -13,29 +13,15 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const { Content } = await render(project);
 const { title, year, role, category, tools, cover, gallery, client, link, linkLabel } = project.data;
-const isLocalPresentation = !!link && link.startsWith('/') && (link.endsWith('.html') || link.endsWith('/'));
 ---
 
 <Base title={`${title} — ivashart`}>
 	<div class="container">
 		<header class="site-header">
-			<div class="header-top">
-				<a href="/" class="logo" aria-label="ivashart — на главную"><img src="/images/logo.png" alt="ivashart" /></a>
-				<nav class="main-nav">
-					<a href="/">Портфолио</a>
-					<a href="/#contacts">Контакты</a>
-				</nav>
-			</div>
-			<nav class="project-nav" aria-label="Навигация по проекту">
-				{isLocalPresentation ? (
-					<a href="#presentation">Презентация</a>
-				) : (
-					<>
-						<a href="#cover">Обложка</a>
-						<a href="#about">Описание</a>
-						{gallery.length > 0 && <a href="#gallery">Галерея</a>}
-					</>
-				)}
+			<a href="/" class="logo" aria-label="ivashart — на главную"><img src="/images/logo.png" alt="ivashart" /></a>
+			<nav class="main-nav">
+				<a href="/">Портфолио</a>
+				<a href="/#contacts">Контакты</a>
 			</nav>
 		</header>
 
@@ -48,34 +34,26 @@ const isLocalPresentation = !!link && link.startsWith('/') && (link.endsWith('.h
 				{client && <span>{client}</span>}
 			</div>
 
-			{isLocalPresentation ? (
-				<section class="presentation" id="presentation">
-					<iframe src={link} title={title} loading="lazy"></iframe>
+			<div class="cover" id="cover">
+				<img src={`/images/${cover}`} alt={title} />
+			</div>
+
+			<div id="about"><Content /></div>
+
+			{gallery.length > 0 && (
+				<section class="gallery" id="gallery">
+					<h2>Галерея</h2>
+					<div class="gallery-grid">
+						{gallery.map((img) => (
+							<figure><img src={`/images/${img}`} alt={title} /></figure>
+						))}
+					</div>
 				</section>
-			) : (
-				<>
-					<div class="cover" id="cover">
-						<img src={`/images/${cover}`} alt={title} />
-					</div>
-
-					<div id="about"><Content /></div>
-
-					{gallery.length > 0 && (
-						<section class="gallery" id="gallery">
-							<h2>Галерея</h2>
-							<div class="gallery-grid">
-								{gallery.map((img) => (
-									<figure><img src={`/images/${img}`} alt={title} /></figure>
-								))}
-							</div>
-						</section>
-					)}
-
-					<div class="project-foot">
-						{link && <a class="cta" href={link}>{linkLabel ?? 'Смотреть проект'}</a>}
-					</div>
-				</>
 			)}
+
+			<div class="project-foot">
+				{link && <a class="cta" href={link}>{linkLabel ?? 'Смотреть проект'}</a>}
+			</div>
 		</main>
 
 		<footer class="site-footer">
@@ -85,9 +63,7 @@ const isLocalPresentation = !!link && link.startsWith('/') && (link.endsWith('.h
 </Base>
 
 <style>
-	.site-header { display: flex; flex-direction: column; }
-	.header-top { display: flex; justify-content: space-between; align-items: center; }
-	#cover, #about, #gallery { scroll-margin-top: 8rem; }
+			#cover, #about, #gallery { scroll-margin-top: 8rem; }
 
 	.project-page { padding-bottom: 3rem; }
 	.project-title {
@@ -125,23 +101,7 @@ const isLocalPresentation = !!link && link.startsWith('/') && (link.endsWith('.h
 	}
 	.gallery-grid figure { margin: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
 	.gallery-grid img { width: 100%; display: block; aspect-ratio: 4 / 3; object-fit: cover; }
-	.presentation {
-		width: 100%;
-		height: 80vh;
-		min-height: 600px;
-		border-radius: 16px;
-		overflow: hidden;
-		border: 1px solid var(--border);
-		margin-top: 0.5rem;
-	}
-	.presentation iframe {
-		width: 100%;
-		height: 100%;
-		border: 0;
-		display: block;
-		background: #0d0e0f;
-	}
-	#presentation { scroll-margin-top: 6rem; }
+
 	.project-foot { margin-top: 2rem; }
 
 	.cta {
@@ -156,11 +116,6 @@ const isLocalPresentation = !!link && link.startsWith('/') && (link.endsWith('.h
 	}
 	.cta:hover { transform: translateY(-2px); text-decoration: none; }
 @media (max-width: 640px) {
-	.header-top { flex-wrap: wrap; gap: 0.5rem; }
-	.header-top .main-nav { flex-wrap: wrap; gap: 0.75rem; }
-	.header-top img { height: 56px; }
-	.project-nav { overflow-x: auto; flex-wrap: nowrap; justify-content: flex-start; scrollbar-width: none; }
-	.project-nav::-webkit-scrollbar { display: none; }
 	#cover, #about, #gallery { scroll-margin-top: 7rem; }
 }
 </style>

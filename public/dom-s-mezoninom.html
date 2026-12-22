@@ -34,20 +34,25 @@ img{display:block;max-width:100%}
 
 /* ---------- top bar ---------- */
 .topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 32px;background:rgba(35,28,46,.94);backdrop-filter:blur(14px);color:var(--cream);border-bottom:1px solid var(--line-l);flex-wrap:wrap}
-.topbar .brand{display:flex;align-items:center;gap:12px;font-family:var(--u);font-weight:700;font-size:14px;letter-spacing:.01em;line-height:1.05;white-space:nowrap;flex:none}
-.topbar .brand svg{width:38px;height:38px;color:var(--lilac);flex:none}
-.topbar .brand small{display:block;font-family:var(--o);font-weight:600;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--lilac);opacity:.9;margin-top:4px}
-.topbar nav{display:flex;gap:2px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1;justify-content:center}
-.topbar nav::-webkit-scrollbar{display:none}
-.topbar nav a{padding:7px 11px;border-radius:999px;font-size:13px;font-weight:500;color:rgba(251,246,238,.78);transition:.2s;white-space:nowrap}
-.topbar nav a:hover{background:rgba(251,246,238,.1);color:var(--cream)}
-.topbar .right{display:flex;align-items:center;gap:8px;flex:none}
-.topbar .right .pill{padding:7px 12px;font-size:12px}
-.topbar .brand-text{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
-.topbar .brand-text>span{font-family:var(--u);font-weight:700;font-size:14px;letter-spacing:.01em;line-height:1.05;white-space:nowrap;color:var(--cream)}
+.topbar .logo-link{display:inline-flex;align-items:center;flex:none}
+.topbar .logo-link .logo-img{display:block;height:56px;width:auto}
+.topbar .main-nav{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;min-width:0;overflow-x:auto;scrollbar-width:none}
+.topbar .main-nav::-webkit-scrollbar{display:none}
+.topbar .main-nav a{padding:6px 14px;border-radius:999px;font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;transition:.2s;white-space:nowrap}
+.topbar .main-nav a:hover{background:rgba(251,246,238,.08);color:var(--cream)}
 
 
-.topbar .brand-text small{font-size:10px;margin-top:2px;color:var(--lilac);opacity:.9}
+
+
+
+
+
+
+
+
+
+
+
 .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:.02em;white-space:nowrap}
 .pill svg{width:14px;height:14px}
 .pill-paper{background:rgba(251,246,238,.1);color:var(--cream);border:1px solid var(--line-l)}
@@ -486,20 +491,23 @@ footer b{color:var(--cream);font-family:var(--u);font-weight:600;font-size:14px}
   .types{grid-template-columns:1fr}
   .hier{grid-template-columns:1fr 1fr}
 
-  .topbar .brand small{display:none}
+  
 }
 @media (max-width:760px){
+  .topbar .logo-img{height:48px}
+  .topbar .main-nav{gap:.4rem}
+  .topbar .main-nav a{padding:6px 10px;font-size:12px}
   .wrap{padding:0 20px}
-  .topbar{padding:12px 20px}
-  .topbar .right{display:none}
-  .topbar nav{position:relative;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:8px 0 12px;gap:6px;white-space:nowrap;margin-top:2px}
-  .topbar nav::-webkit-scrollbar{display:none}
-  .topbar nav a{padding:6px 12px;font-size:12px}
-  .topbar{flex-wrap:wrap;gap:6px}
-  .topbar .brand{flex:1}
-.topbar{padding:10px 20px}
-  .topbar .brand{font-size:13px}
-  .topbar .brand svg{width:32px;height:32px}
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
   .hero{padding-top:48px}
   .hero::after,.hero-art{display:none}
   .hero h1{max-width:none;font-size:32px}
@@ -663,21 +671,11 @@ footer b{color:var(--cream);font-family:var(--u);font-weight:600;font-size:14px}
 <body>
 
 <div class="topbar">
-  <span class="brand"><svg viewBox="0 0 120 132" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Эмблема дома с мезонином (плейсхолдер)">
-  <path d="M18 56L60 24l42 32"/>
-  <path d="M46 40V20h28v20"/>
-  <circle cx="60" cy="29" r="5" fill="currentColor" stroke="none"/>
-  <path d="M26 52v56h68V52"/>
-  <path d="M50 108V78a10 10 0 0120 0v30"/>
-  <path d="M32 66v12M88 66v12M32 90v12M88 90v12"/>
-</svg><div class="brand-text"><span>Дом с мезонином</span><small>Дизайн для соцсетей</small></div></span>
-  <nav>
-    <a href="#brief">Вводные</a><a href="#palette">Палитра</a><a href="#type">Шрифты</a><a href="#concepts">Концепции</a><a href="#promo">Акции</a><a href="#info">Важное</a><a href="#sizes">Форматы</a><a href="#approval">Согласование</a>
+  <a href="/" class="logo-link" aria-label="ivashart — на главную"><img src="/images/logo.png" alt="ivashart" class="logo-img" /></a>
+  <nav class="main-nav">
+    <a href="/">Портфолио</a>
+    <a href="/#contacts">Контакты</a>
   </nav>
-  <div class="right">
-    <span class="pill pill-paper">На согласовании</span>
-    <a class="pill pill-lilac" href="#approval">К листу согласования</a>
-  </div>
 </div>
 
 <header class="hero" id="top">
