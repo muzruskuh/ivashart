@@ -66,6 +66,21 @@ a:hover { text-decoration: underline; }
 	padding: 1.25rem 0;
 	border-bottom: 1px solid var(--border);
 }
+.site-header nav, .site-header .main-nav {
+	display: flex;
+	gap: 1.5rem;
+}
+.site-header nav a {
+	color: var(--muted);
+	font-size: 0.95rem;
+	font-weight: 500;
+	transition: color 0.2s;
+}
+.site-header nav a:hover {
+	color: var(--fg);
+	text-decoration: none;
+}"
+
 .site-header .logo {
 	display: inline-flex;
 	align-items: center;
