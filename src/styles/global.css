@@ -38,12 +38,14 @@ a:hover { text-decoration: underline; }
 	border-bottom: 1px solid var(--border);
 }
 .site-header .logo {
-	font-weight: 700;
-	font-size: 1.1rem;
-	color: var(--fg);
-	letter-spacing: -0.02em;
+	display: inline-flex;
+	align-items: center;
 }
-.site-header .logo span { color: var(--accent); }
+.site-header .logo img {
+	display: block;
+	height: 52px;
+	width: auto;
+}
 
 .grid {
 	display: grid;

@@ -1,4 +1,4 @@
-﻿---
+---
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { getCollection } from 'astro:content';
@@ -14,7 +14,7 @@ const year = new Date().getFullYear();
 <Base title="ivashart — портфолио">
 	<div class="container">
 		<header class="site-header">
-			<div class="logo">ivashart<span>.</span></div>
+			<a href="/" class="logo" aria-label="ivashart — на главную"><img src="/images/logo.png" alt="ivashart" /></a>
 			<nav>
 				<a href="#projects">Проекты</a>
 				<a href="#contacts">Контакты</a>
