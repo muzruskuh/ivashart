@@ -12,7 +12,7 @@ const coverSrc = `/images/${cover}`;
 ---
 
 <article class="card">
-	<a href={link ?? `/projects/${project.id}/`} class="card-link" target={link ? '_blank' : undefined} rel="noopener">
+	<a href={link ?? `/projects/${project.id}/`} class="card-link">
 		<div class="card-media">
 			<Image src={coverSrc} alt={title} width={800} height={600} loading="lazy" />
 		</div>

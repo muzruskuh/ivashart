@@ -1,6 +1,5 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -19,13 +18,21 @@ const { title, year, role, category, tools, cover, gallery, client, link, linkLa
 <Base title={`${title} — ivashart`}>
 	<div class="container">
 		<header class="site-header">
-			<a href="/" class="logo" aria-label="ivashart — на главную"><img src="/images/logo.png" alt="ivashart" /></a>
-			<nav><a href="/">Все проекты</a></nav>
+			<div class="header-top">
+				<a href="/" class="logo" aria-label="ivashart — на главную"><img src="/images/logo.png" alt="ivashart" /></a>
+				<nav class="main-nav">
+					<a href="/">Портфолио</a>
+					<a href="/#contacts">Контакты</a>
+				</nav>
+			</div>
+			<nav class="project-nav" aria-label="Навигация по проекту">
+				<a href="#cover">Обложка</a>
+				<a href="#about">Описание</a>
+				{gallery.length > 0 && <a href="#gallery">Галерея</a>}
+			</nav>
 		</header>
 
 		<main class="project-page">
-			<a href="/" class="back">← Назад к проектам</a>
-
 			<h1 class="project-title">{title}</h1>
 			<div class="project-meta">
 				<span>{category}</span>
@@ -34,14 +41,14 @@ const { title, year, role, category, tools, cover, gallery, client, link, linkLa
 				{client && <span>{client}</span>}
 			</div>
 
-			<div class="cover">
+			<div class="cover" id="cover">
 				<img src={`/images/${cover}`} alt={title} />
 			</div>
 
-			<Content />
+			<div id="about"><Content /></div>
 
 			{gallery.length > 0 && (
-				<section class="gallery">
+				<section class="gallery" id="gallery">
 					<h2>Галерея</h2>
 					<div class="gallery-grid">
 						{gallery.map((img) => (
@@ -52,7 +59,7 @@ const { title, year, role, category, tools, cover, gallery, client, link, linkLa
 			)}
 
 			<div class="project-foot">
-				{link && <a class="cta" href={link} target="_blank" rel="noopener">{linkLabel ?? 'Смотреть проект'}</a>}
+				{link && <a class="cta" href={link}>{linkLabel ?? 'Смотреть проект'}</a>}
 			</div>
 		</main>
 
@@ -63,12 +70,29 @@ const { title, year, role, category, tools, cover, gallery, client, link, linkLa
 </Base>
 
 <style>
-	.back {
-		display: inline-block;
-		margin-top: 1.5rem;
-		color: var(--muted);
-		font-size: 0.9rem;
+	.site-header { display: flex; flex-direction: column; }
+	.header-top { display: flex; justify-content: space-between; align-items: center; }
+	.project-nav {
+		display: flex;
+		gap: 0.25rem;
+		flex-wrap: wrap;
+		padding: 0.75rem 0 0.9rem;
+		border-top: 1px solid var(--border);
+		margin-top: 0.9rem;
 	}
+	.project-nav a {
+		padding: 0.35rem 0.85rem;
+		border-radius: 999px;
+		color: var(--muted);
+		font-size: 0.88rem;
+		font-weight: 500;
+	}
+	.project-nav a:hover {
+		color: var(--fg);
+		background: var(--bg-muted);
+		text-decoration: none;
+	}
+	#cover, #about, #gallery { scroll-margin-top: 8rem; }
 	.project-page { padding-bottom: 3rem; }
 	.project-title {
 		font-size: clamp(1.8rem, 4vw, 2.6rem);
