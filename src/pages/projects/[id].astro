@@ -1,0 +1,120 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+	const projects = await getCollection('projects');
+	return projects.map((project) => ({
+		params: { id: project.id },
+		props: { project },
+	}));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { title, year, role, category, tools, cover, gallery, client, link, linkLabel } = project.data;
+---
+
+<Base title={`${title} — ivashart`}>
+	<div class="container">
+		<header class="site-header">
+			<a href="/" class="logo">ivashart<span>.</span></a>
+			<nav><a href="/">Все проекты</a></nav>
+		</header>
+
+		<main class="project-page">
+			<a href="/" class="back">← Назад к проектам</a>
+
+			<h1 class="project-title">{title}</h1>
+			<div class="project-meta">
+				<span>{category}</span>
+				<span>{year}</span>
+				<span>{role}</span>
+				{client && <span>{client}</span>}
+			</div>
+
+			<div class="cover">
+				<img src={`/images/${cover}`} alt={title} />
+			</div>
+
+			<Content />
+
+			{gallery.length > 0 && (
+				<section class="gallery">
+					<h2>Галерея</h2>
+					<div class="gallery-grid">
+						{gallery.map((img) => (
+							<figure><img src={`/images/${img}`} alt={title} /></figure>
+						))}
+					</div>
+				</section>
+			)}
+
+			<div class="project-foot">
+				{link && <a class="cta" href={link} target="_blank" rel="noopener">{linkLabel ?? 'Смотреть проект'}</a>}
+			</div>
+		</main>
+
+		<footer class="site-footer">
+			<span>© {new Date().getFullYear()} ivashart</span>
+		</footer>
+	</div>
+</Base>
+
+<style>
+	.back {
+		display: inline-block;
+		margin-top: 1.5rem;
+		color: var(--muted);
+		font-size: 0.9rem;
+	}
+	.project-page { padding-bottom: 3rem; }
+	.project-title {
+		font-size: clamp(1.8rem, 4vw, 2.6rem);
+		margin: 1rem 0 0.5rem;
+		letter-spacing: -0.02em;
+		line-height: 1.2;
+	}
+	.project-meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		color: var(--muted);
+		font-size: 0.9rem;
+		margin-bottom: 1.5rem;
+	}
+	.project-meta span {
+		padding: 0.2rem 0.6rem;
+		border-radius: 6px;
+		background: var(--bg-muted);
+	}
+	.cover {
+		border-radius: 16px;
+		overflow: hidden;
+		border: 1px solid var(--border);
+		margin-bottom: 1.5rem;
+	}
+	.cover img { width: 100%; display: block; }
+	.gallery { margin: 2rem 0; }
+	.gallery h2 { font-size: 1.2rem; margin: 0 0 0.75rem; }
+	.gallery-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+		gap: 0.75rem;
+	}
+	.gallery-grid figure { margin: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+	.gallery-grid img { width: 100%; display: block; aspect-ratio: 4 / 3; object-fit: cover; }
+	.project-foot { margin-top: 2rem; }
+	.cta {
+		display: inline-block;
+		padding: 0.75rem 1.5rem;
+		border-radius: 999px;
+		background: var(--accent);
+		color: #0f0f10;
+		font-weight: 600;
+		text-decoration: none;
+		transition: transform 0.2s;
+	}
+	.cta:hover { transform: translateY(-2px); text-decoration: none; }
+</style>

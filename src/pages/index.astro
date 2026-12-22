@@ -1,0 +1,96 @@
+﻿---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+import '../styles/global.css';
+
+const projects = (await getCollection('projects'))
+	.filter((p) => !p.data.draft)
+	.sort((a, b) => b.data.order - a.data.order);
+
+const year = new Date().getFullYear();
+---
+
+<Base title="ivashart — портфолио">
+	<div class="container">
+		<header class="site-header">
+			<div class="logo">ivashart<span>.</span></div>
+			<nav>
+				<a href="#projects">Проекты</a>
+				<a href="#contacts">Контакты</a>
+			</nav>
+		</header>
+
+		<main>
+			<section id="projects">
+				<h1 class="page-title">Проекты</h1>
+				{projects.length === 0 ? (
+					<p class="empty">Проекты появятся здесь. Заполните папку <code>src/content/projects/</code> — см. README.</p>
+				) : (
+					<div class="grid">
+						{projects.map((p) => <ProjectCard project={p} />)}
+					</div>
+				)}
+			</section>
+
+			<section id="contacts" class="contacts">
+				<h2>Контакты</h2>
+				<div class="contacts-list">
+					<a class="contact-item" href="mailto:ivashartk@yandex.ru">ivashartk@yandex.ru</a>
+					<a class="contact-item" href="tel:+79162244204">+7 (916) 224-42-04</a>
+				</div>
+			</section>
+		</main>
+
+		<footer class="site-footer">
+			<span>© {year} ivashart</span>
+			<span>сделано с любовью к деталям</span>
+		</footer>
+	</div>
+</Base>
+
+<style>
+	.page-title {
+		font-size: clamp(1.6rem, 3vw, 2.2rem);
+		margin: 2.5rem 0 1rem;
+		letter-spacing: -0.02em;
+	}
+	.empty {
+		color: var(--muted);
+		padding: 3rem 0;
+		text-align: center;
+		border: 1px dashed var(--border);
+		border-radius: 16px;
+	}
+	.empty code {
+		color: var(--accent);
+		background: var(--bg-card);
+		padding: 0.1rem 0.4rem;
+		border-radius: 6px;
+	}
+	.contacts {
+		margin-top: 3rem;
+		padding: 2rem 0 0.5rem;
+		border-top: 1px solid var(--border);
+	}
+	.contacts h2 {
+		font-size: 1.4rem;
+		margin: 0 0 1rem;
+		letter-spacing: -0.02em;
+	}
+	.contacts-list {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+	.contact-item {
+		font-size: 1.1rem;
+		color: var(--fg);
+		transition: color 0.2s;
+	}
+	.contact-item:hover {
+		color: var(--accent);
+		text-decoration: none;
+	}
+</style>
+
