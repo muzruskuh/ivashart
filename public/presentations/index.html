@@ -243,7 +243,7 @@ footer .brand { color: var(--accent); font-weight: 700; letter-spacing: .12em; }
 }
 .topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 32px;background:rgba(13,15,22,.94);backdrop-filter:blur(14px);color:#f2ede4;border-bottom:1px solid rgba(255,255,255,.09);flex-wrap:wrap}
 .topbar .logo-link{display:inline-flex;align-items:center;flex:none}
-.topbar .logo-link .logo-img{display:block;height:56px;width:auto}
+.topbar .logo-link .logo-img{display:block;height:64px;width:auto}
 .topbar .main-nav{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;min-width:0;overflow-x:auto;scrollbar-width:none}
 .topbar .main-nav::-webkit-scrollbar{display:none}
 .topbar .main-nav a{padding:6px 14px;border-radius:999px;font-size:14px;font-weight:500;color:rgba(242,237,228,.78);text-decoration:none;transition:.2s;white-space:nowrap}
@@ -251,11 +251,16 @@ footer .brand { color: var(--accent); font-weight: 700; letter-spacing: .12em; }
 .project-nav{display:flex;flex-wrap:wrap;gap:.25rem;padding:.75rem 32px .9rem;border-bottom:1px solid rgba(255,255,255,.09);background:rgba(13,15,22,.6);-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .project-nav a{padding:.35rem .85rem;border-radius:999px;color:rgba(242,237,228,.78);font-size:.88rem;font-weight:500;text-decoration:none;transition:background .2s,color .2s;white-space:nowrap}
 .project-nav a:hover{color:#f2ede4;background:rgba(242,237,228,.08)}
-@media (max-width:760px){.topbar .logo-img{height:48px}.topbar .main-nav{gap:.4rem}.topbar .main-nav a{padding:6px 10px;font-size:12px}.project-nav{overflow-x:auto;flex-wrap:nowrap;padding:.6rem 20px .75rem;white-space:nowrap;scrollbar-width:none}.project-nav::-webkit-scrollbar{display:none}.project-nav a{flex:none;padding:.3rem .75rem;font-size:.82rem}}</style>
+@media (max-width:760px){.topbar .logo-img{height:48px}.topbar .main-nav{gap:.4rem}.topbar .main-nav a{padding:6px 10px;font-size:12px}.project-nav{overflow-x:auto;flex-wrap:nowrap;padding:.6rem 20px .75rem;white-space:nowrap;scrollbar-width:none}.project-nav::-webkit-scrollbar{display:none}.project-nav a{flex:none;padding:.3rem .75rem;font-size:.82rem}}
+.brand-text{display:inline-flex;align-items:baseline;gap:0;margin-left:.55rem;font-size:1.1rem;line-height:1;font-weight:700;letter-spacing:-0.02em;white-space:nowrap;font-family:inherit}
+.brand-text .brand-a{color:#c8f04a}
+.brand-text .brand-b{color:#f4f4f5}
+
+</style>
 </head>
 <body>
 <div class="topbar">
-  <a href="/" class="logo-link" aria-label="ivashart — на главную"><img src="/images/logo.png" alt="ivashart" class="logo-img" /></a>
+  <a href="/" class="logo-link" aria-label="ivashart — на главную"><img src="/images/logo.png" alt="ivashart" class="logo-img" /><span class="brand-text"><span class="brand-a">ivash</span><span class="brand-b">art</span></span></a>
   <nav class="main-nav">
     <a href="/">Портфолио</a>
     <a href="/#contacts">Контакты</a>
@@ -270,7 +275,6 @@ footer .brand { color: var(--accent); font-weight: 700; letter-spacing: .12em; }
 
 <header class="hero">
   <div class="hero-bg"></div>
-  <p class="hero-kicker">52 урока в цикле</p>
   <h1>52 урока<br>в цикле презентаций <em>для школьных уроков</em></h1>
   <p class="hero-sub">Цикл из 52 уроков обществознания для 9–10 классов: от титульного слайда до схемы и рефлексии. Ниже — примеры.</p>
   <div class="hero-meta">

@@ -35,7 +35,7 @@ img{display:block;max-width:100%}
 /* ---------- top bar ---------- */
 .topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 32px;background:rgba(35,28,46,.94);backdrop-filter:blur(14px);color:var(--cream);border-bottom:1px solid var(--line-l);flex-wrap:wrap}
 .topbar .logo-link{display:inline-flex;align-items:center;flex:none}
-.topbar .logo-link .logo-img{display:block;height:56px;width:auto}
+.topbar .logo-link .logo-img{display:block;height:64px;width:auto}
 .topbar .main-nav{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;min-width:0;overflow-x:auto;scrollbar-width:none}
 .topbar .main-nav::-webkit-scrollbar{display:none}
 .topbar .main-nav a{padding:6px 14px;border-radius:999px;font-size:14px;font-weight:500;color:rgba(251,246,238,.72);text-decoration:none;transition:.2s;white-space:nowrap}
@@ -671,12 +671,17 @@ footer b{color:var(--cream);font-family:var(--u);font-weight:600;font-size:14px}
   a{text-decoration:none}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+.brand-text{display:inline-flex;align-items:baseline;gap:0;margin-left:.55rem;font-size:1.1rem;line-height:1;font-weight:700;letter-spacing:-0.02em;white-space:nowrap;font-family:inherit}
+.brand-text .brand-a{color:#c8f04a}
+.brand-text .brand-b{color:#f4f4f5}
+
 </style>
 </head>
 <body>
 
 <div class="topbar">
-  <a href="/" class="logo-link" aria-label="ivashart — на главную"><img src="/images/logo.png" alt="ivashart" class="logo-img" /></a>
+  <a href="/" class="logo-link" aria-label="ivashart — на главную"><img src="/images/logo.png" alt="ivashart" class="logo-img" /><span class="brand-text"><span class="brand-a">ivash</span><span class="brand-b">art</span></span></a>
   <nav class="main-nav">
     <a href="/">Портфолио</a>
     <a href="/#contacts">Контакты</a>

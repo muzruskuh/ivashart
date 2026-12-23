@@ -13,7 +13,7 @@ const year = new Date().getFullYear();
 <Base title="ivashart — портфолио">
 	<div class="container">
 		<header class="site-header">
-			<a href="/" class="logo" aria-label="ivashart — на главную"><img src="/images/logo.png" alt="ivashart" /></a>
+			<a href="/" class="logo" aria-label="ivashart — на главную"><img src="/images/logo.png" alt="ivashart" /><span class="brand-text"><span class="brand-a">ivash</span><span class="brand-b">art</span></span></a>
 			<nav class="main-nav">
 				<a href="/">Портфолио</a>
 				<a href="/#contacts">Контакты</a>
@@ -49,9 +49,9 @@ const year = new Date().getFullYear();
 </Base>
 
 <style>
-	.site-header .logo img { height: 48px; }
+	.site-header .logo img { height: 64px; }
 	@media (max-width: 640px) {
-		.site-header .logo img { height: 40px; }
+		.site-header .logo img { height: 48px; }
 	}
 	.page-title {
 		font-size: clamp(1.6rem, 3vw, 2.2rem);
@@ -95,5 +95,9 @@ const year = new Date().getFullYear();
 		color: var(--accent);
 		text-decoration: none;
 	}
+.site-header .brand-text { display: inline-flex; align-items: baseline; margin-left: 0.55rem; font-size: 1.1rem; line-height: 1; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+.site-header .brand-text .brand-a { color: var(--accent); }
+.site-header .brand-text .brand-b { color: var(--fg); }
+
 </style>
 

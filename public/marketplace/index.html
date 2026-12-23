@@ -85,7 +85,7 @@
   }
 .topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 32px;background:rgba(7,8,13,.92);backdrop-filter:blur(14px);color:#e9ebf2;border-bottom:1px solid rgba(255,255,255,.08);flex-wrap:wrap}
 .topbar .logo-link{display:inline-flex;align-items:center;flex:none}
-.topbar .logo-link .logo-img{display:block;height:56px;width:auto}
+.topbar .logo-link .logo-img{display:block;height:64px;width:auto}
 .topbar .main-nav{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;min-width:0;overflow-x:auto;scrollbar-width:none}
 .topbar .main-nav::-webkit-scrollbar{display:none}
 .topbar .main-nav a{padding:6px 14px;border-radius:999px;font-size:14px;font-weight:500;color:#8a90a5;text-decoration:none;transition:.2s;white-space:nowrap}
@@ -94,11 +94,16 @@
 .project-nav a{padding:.35rem .85rem;border-radius:999px;color:#8a90a5;font-size:.88rem;font-weight:500;text-decoration:none;transition:background .2s,color .2s;white-space:nowrap}
 .project-nav a:hover{color:#e9ebf2;background:rgba(255,255,255,.08)}
 @media (max-width:760px){.topbar .logo-img{height:48px}.topbar .main-nav{gap:.4rem}.topbar .main-nav a{padding:6px 10px;font-size:12px}.project-nav{overflow-x:auto;flex-wrap:nowrap;padding:.6rem 20px .75rem;white-space:nowrap;scrollbar-width:none}.project-nav::-webkit-scrollbar{display:none}.project-nav a{flex:none;padding:.3rem .75rem;font-size:.82rem}}
-section[id]{scroll-margin-top:130px}</style>
+section[id]{scroll-margin-top:130px}
+.brand-text{display:inline-flex;align-items:baseline;gap:0;margin-left:.55rem;font-size:1.1rem;line-height:1;font-weight:700;letter-spacing:-0.02em;white-space:nowrap;font-family:inherit}
+.brand-text .brand-a{color:#c8f04a}
+.brand-text .brand-b{color:#f4f4f5}
+
+</style>
 </head>
 <body>
 <div class="topbar">
-  <a href="/" class="logo-link" aria-label="ivashart — на главную"><img src="/images/logo.png" alt="ivashart" class="logo-img" /></a>
+  <a href="/" class="logo-link" aria-label="ivashart — на главную"><img src="/images/logo.png" alt="ivashart" class="logo-img" /><span class="brand-text"><span class="brand-a">ivash</span><span class="brand-b">art</span></span></a>
   <nav class="main-nav">
     <a href="/">Портфолио</a>
     <a href="/#contacts">Контакты</a>
@@ -113,7 +118,6 @@ section[id]{scroll-margin-top:130px}</style>
 <div class="glow g1"></div><div class="glow g2"></div><div class="noise"></div>
 
 <header class="hero">
-  <span class="eyebrow">Изображения для карточек товаров</span>
   <h1>Изображения для карточек товаров на маркетплейсы</h1>
   <p class="subtitle">Инфографика, которая продаёт: 3D-пре­зентация товара, ключевые преимущества и понятная ценность — всё в одном вертикальном формате.</p>
 </header>
@@ -134,7 +138,7 @@ section[id]{scroll-margin-top:130px}</style>
         <li><span class="tick">✓</span><span>3–4 ключевых преимущества, вынесенных в плашку с иконкой</span></li>
         <li><span class="tick">✓</span><span>Чёткая эстетика без лишних декоров и отвлекающих элементов</span></li>
       </ul>
-      <a class="cta" href="#s1">Посмотреть примеры</a>
+      
     </div>
   </section>
 
@@ -154,7 +158,7 @@ section[id]{scroll-margin-top:130px}</style>
         <li><span class="tick">✓</span><span>Визуальный акцент на фактуре и качестве материала</span></li>
         <li><span class="tick">✓</span><span>Смысловое расположение: изображение → преимущества → цена</span></li>
       </ul>
-      <a class="cta" href="#s2">Посмотреть примеры</a>
+      
     </div>
   </section>
 
@@ -174,7 +178,7 @@ section[id]{scroll-margin-top:130px}</style>
         <li><span class="tick">✓</span><span>Читаемая типографика: название бренда крупно, характеристики мелко</span></li>
         <li><span class="tick">✓</span><span>Контраст между фоном и текстом — читается на мобильном</span></li>
       </ul>
-      <a class="cta" href="#s3">Посмотреть примеры</a>
+      
     </div>
   </section>
 
@@ -194,7 +198,7 @@ section[id]{scroll-margin-top:130px}</style>
         <li><span class="tick">✓</span><span>Живые цвета, без тяжёлых фотореференсов</span></li>
         <li><span class="tick">✓</span><span>Одно изображение, одна основная выгодa</span></li>
       </ul>
-      <a class="cta" href="#s4">Посмотреть примеры</a>
+      
     </div>
   </section>
 

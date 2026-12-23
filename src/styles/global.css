@@ -70,7 +70,7 @@ a:hover { text-decoration: underline; }
 	.site-header { padding: 0.85rem 0; flex-wrap: wrap; gap: 0.5rem; }
 	.site-header .main-nav { gap: 0.9rem; flex-wrap: wrap; }
 	.site-header .main-nav a { font-size: 0.85rem; }
-	.site-header .logo img { height: 40px; }
+	.site-header .logo img { height: 48px; }
 }
 
 .site-header nav, .site-header .main-nav {
@@ -112,7 +112,7 @@ a:hover { text-decoration: underline; }
 }
 .site-header .logo img {
 	display: block;
-	height: 48px;
+	height: 64px;
 	width: auto;
 }
 

@@ -155,7 +155,8 @@
 
   footer.site {
     border-top: 1px solid var(--border); padding: 2rem 0 3rem;
-    color: var(--muted); font-size: 0.95rem;\n    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    color: var(--muted); font-size: 0.95rem;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
   }
   footer.site a { color: var(--muted); }
   footer.site a:hover { color: var(--fg); text-decoration: none; }
@@ -172,13 +173,18 @@
     .app-num { font-size: 2rem; }
     .mobile-screen-wrap { max-width: 100%; }
   }
+
+.brand-text{display:inline-flex;align-items:baseline;gap:0;margin-left:.55rem;font-size:1.1rem;line-height:1;font-weight:700;letter-spacing:-0.02em;white-space:nowrap;font-family:inherit}
+.brand-text .brand-a{color:#c8f04a}
+.brand-text .brand-b{color:#f4f4f5}
+
 </style>
 </head>
 <body>
 
 <header class="site">
   <div class="container" style="display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;">
-    <a href="/" class="logo-link" aria-label="ivashart — на главную"><img src="/images/logo.png" alt="ivashart" class="logo-img" /></a>
+    <a href="/" class="logo-link" aria-label="ivashart — на главную"><img src="/images/logo.png" alt="ivashart" class="logo-img" /><span class="brand-text"><span class="brand-a">ivash</span><span class="brand-b">art</span></span></a>
     <nav class="main-nav">
       <a href="/">Портфолио</a>
       <a href="/#contacts">Контакты</a>

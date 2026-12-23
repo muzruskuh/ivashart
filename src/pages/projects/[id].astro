@@ -19,7 +19,7 @@ const { title, year, role, category, tools, cover, gallery, client, link, linkLa
 	<div class="container">
 		<header class="site-header">
 			<div class="header-top">
-				<a href="/" class="logo" aria-label="ivashart — на главную"><img src="/images/logo.png" alt="ivashart" /></a>
+				<a href="/" class="logo" aria-label="ivashart — на главную"><img src="/images/logo.png" alt="ivashart" /><span class="brand-text"><span class="brand-a">ivash</span><span class="brand-b">art</span></span></a>
 				<nav class="main-nav">
 					<a href="/">Портфолио</a>
 					<a href="/#contacts">Контакты</a>
@@ -74,6 +74,7 @@ const { title, year, role, category, tools, cover, gallery, client, link, linkLa
 
 	.site-header { display: flex; flex-direction: column; }
 	.header-top { display: flex; justify-content: space-between; align-items: center; }
+.header-top .logo img { height: 64px; }
 	.project-page { padding-bottom: 3rem; }
 	.project-title {
 		font-size: clamp(1.8rem, 4vw, 2.6rem);
@@ -127,7 +128,11 @@ const { title, year, role, category, tools, cover, gallery, client, link, linkLa
 @media (max-width: 640px) {
 	.header-top { flex-wrap: wrap; gap: 0.5rem; }
 	.header-top .main-nav { flex-wrap: wrap; gap: 0.75rem; }
-	.header-top .logo img { height: 40px; }
+	.header-top .logo img { height: 48px; }
 	#cover, #about, #gallery { scroll-margin-top: 7rem; }
 }
+.site-header .brand-text { display: inline-flex; align-items: baseline; margin-left: 0.55rem; font-size: 1.1rem; line-height: 1; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+.site-header .brand-text .brand-a { color: var(--accent); }
+.site-header .brand-text .brand-b { color: var(--fg); }
+
 </style>
